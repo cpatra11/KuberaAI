@@ -1,0 +1,91 @@
+graph TB
+    %% User Input
+    User[👤 User Query] --> FC[🏛️ Financial Coordinator<br/>Main Agent]
+    
+    %% Main Financial Coordinator branching to primary agents
+    FC --> GA[🎯 Goal Analyzer]
+    FC --> DSV[📊 Data Source Validator]
+    FC --> SVP[🔍 Search Validation Parallel]
+    FC --> GFA[📈 Goal Feasibility Analysis]
+    FC --> IMR[🌐 Indian Market Research]
+    FC --> TAM[📋 Tax-Optimized Analysis]
+    FC --> MCA[🎲 Monte Carlo Analyzer]
+    FC --> PT[📈 Performance Tracking]
+    FC --> PO[⚖️ Portfolio Optimization]
+    FC --> RA[⚠️ Risk Assessment]
+    
+    %% Sub-agents under Search Validation Parallel
+    SVP --> MSA[🎭 Market Sentiment Analyzer]
+    SVP --> CTA[💰 Cost Tax Analysis]
+    
+    %% Market Sentiment Analyzer sub-agents
+    MSA --> MSA_NR[📰 News Research Agent]
+    MSA --> MSA_FB[🤖 FinBERT Sentiment]
+    MSA --> MSA_PD[📊 Pattern Detection]
+    MSA --> MSA_MS[📈 Main Sentiment]
+    
+    %% FinBERT and Pattern Detection details
+    MSA_FB --> FB_FUNC[analyze_finbert_sentiment]
+    MSA_PD --> PD_FUNC[detect_stock_patterns]
+    
+    %% Cost Tax Analysis sub-agents
+    CTA --> CTA_COL[🏠 Cost of Living]
+    CTA --> CTA_TP[📊 Tax Planning] 
+    CTA --> CTA_GST[🧾 GST Compliance]
+    CTA --> CTA_IPQ[🔍 Investment Query Parser]
+    CTA --> CTA_COMP[🎯 Comprehensive Coordinator]
+    
+    %% Investment Product Recommender (part of Goal Analysis)
+    GA --> IPR[💎 Investment Product Recommender]
+    IPR --> IPR_FA[📊 Feasibility Analyzer]
+    IPR --> IPR_LPA[📱 Live Product Analyzer] 
+    IPR --> IPR_GBC[🎯 Goal-Based Coordinator]
+    
+    %% Other specialized analyzers
+    FC --> SA[📈 Stock Analyzer]
+    FC --> MFA[📊 Mutual Fund Analyzer]
+    FC --> BA[🏦 Bond Analyzer]
+    FC --> TOA[🎯 Tax Optimization]
+    
+    %% Function Tools and APIs
+    CTA_COL --> COL_FUNC[analyze_cost_of_living]
+    CTA_TP --> TP_FUNC[analyze_tax_implications]
+    CTA_TP --> RE_FUNC[analyze_real_estate_transaction]
+    CTA_GST --> GST_FUNC[analyze_gst_implications]
+    CTA_IPQ --> IPQ_FUNC[parse_investment_query]
+    
+    IPR_LPA --> API_DATA[🌐 Live Market APIs<br/>NSE • Yahoo Finance • MFApi<br/>Gold • Bonds • ETFs]
+    IPR_LPA --> INVEST_FUNC[get_comprehensive_investment_options]
+    
+    MCA --> MC_FUNC[run_portfolio_simulation]
+    
+    %% Google Search Integration
+    MSA_NR --> GS[🔍 Google Search]
+    DSV --> GS
+    
+    %% Output Flow
+    GA --> OUTPUT[📋 Comprehensive Analysis]
+    MSA --> OUTPUT
+    CTA --> OUTPUT
+    IPR --> OUTPUT
+    MCA --> OUTPUT
+    SA --> OUTPUT
+    MFA --> OUTPUT
+    BA --> OUTPUT
+    TOA --> OUTPUT
+    
+    OUTPUT --> FINAL[📊 Final Investment Recommendation<br/>• Feasibility Analysis<br/>• Specific Product Names<br/>• Tax Implications<br/>• Cost Analysis<br/>• Risk Assessment<br/>• Implementation Steps]
+    
+    %% Styling
+    classDef mainAgent fill:#e1f5fe,stroke:#01579b,stroke-width:3px
+    classDef subAgent fill:#f3e5f5,stroke:#4a148c,stroke-width:2px
+    classDef functionTool fill:#e8f5e8,stroke:#1b5e20,stroke-width:2px
+    classDef apiService fill:#fff3e0,stroke:#e65100,stroke-width:2px
+    classDef output fill:#fce4ec,stroke:#880e4f,stroke-width:2px
+    
+    class FC mainAgent
+    class GA,DSV,SVP,GFA,IMR,TAM,MCA,PT,PO,RA,SA,MFA,BA,TOA subAgent
+    class MSA,CTA,MSA_NR,MSA_FB,MSA_PD,MSA_MS,CTA_COL,CTA_TP,CTA_GST,CTA_IPQ,CTA_COMP,IPR,IPR_FA,IPR_LPA,IPR_GBC subAgent
+    class FB_FUNC,PD_FUNC,COL_FUNC,TP_FUNC,RE_FUNC,GST_FUNC,IPQ_FUNC,INVEST_FUNC,MC_FUNC functionTool
+    class API_DATA,GS apiService
+    class OUTPUT,FINAL output

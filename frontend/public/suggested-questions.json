@@ -1,0 +1,52 @@
+[
+  {
+    "title": "Monthly Investment Planning",
+    "question": "I earn ₹50,000 per month and want to start investing for wealth creation",
+    "icon": "TrendingUp"
+  },
+  {
+    "title": "Ambitious Car Goal",
+    "question": "I save ₹5,000 monthly and want to buy a ₹15 lakh car in 4 years - is this realistic?",
+    "icon": "Target"
+  },
+  {
+    "title": "Dream House Planning",
+    "question": "I earn ₹40,000/month and want to buy a ₹1 crore house in 8 years",
+    "icon": "Home"
+  },
+  {
+    "title": "Retirement Goal Check",
+    "question": "I'm 30 years old and want ₹2 crore for retirement by age 60 - help me plan",
+    "icon": "Clock"
+  },
+  {
+    "title": "Child Education Fund",
+    "question": "I need ₹50 lakh for my child's foreign education in 12 years, saving ₹8,000/month",
+    "icon": "GraduationCap"
+  },
+  {
+    "title": "Realistic Goal Setting",
+    "question": "I have ₹2,000 monthly and want to know what financial goals I can achieve",
+    "icon": "Calculator"
+  },
+  {
+    "title": "Emergency Fund Reality",
+    "question": "Can I build ₹3 lakh emergency fund in 2 years with ₹6,000/month savings?",
+    "icon": "Shield"
+  },
+  {
+    "title": "Investment Alternatives",
+    "question": "My dream bike costs ₹2.5 lakh but I can only save ₹3,000/month. What are my options?",
+    "icon": "Bike"
+  },
+  {
+    "title": "Tax-Saving Investment",
+    "question": "I need tax-saving investment options under Section 80C for this financial year",
+    "icon": "Receipt"
+  },
+  {
+    "title": "Stock Market Entry",
+    "question": "I'm new to stock market investing. Which stocks should I consider?",
+    "icon": "BarChart3"
+  }
+]

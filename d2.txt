@@ -1,0 +1,37 @@
+sequenceDiagram
+    participant U as 👤 User
+    participant FC as 🏛️ Financial Coordinator
+    participant GA as 🎯 Goal Analyzer
+    participant IPR as 💎 Investment Product Recommender
+    participant MSA as 🎭 Market Sentiment Analyzer
+    participant CTA as 💰 Cost Tax Analysis
+    participant API as 🌐 Live Market APIs
+    participant MCA as 🎲 Monte Carlo Analyzer
+    
+    U->>FC: "I want to buy a car worth 10 laks<br/>investing 15k/month for 10 years"
+    
+    FC->>GA: Analyze financial goal feasibility
+    GA->>IPR: Get investment product recommendations
+    
+    par Parallel Analysis
+        IPR->>API: Fetch live market data<br/>(NSE, Yahoo Finance, MFApi)
+        API-->>IPR: Current prices, NAVs, performance
+        IPR->>IPR: Calculate required returns<br/>Match products to goals
+    and
+        FC->>MSA: Analyze current market sentiment
+        MSA->>MSA: FinBERT sentiment analysis<br/>Pattern detection
+    and
+        FC->>CTA: Analyze cost and tax implications
+        CTA->>CTA: Location-based cost analysis<br/>Tax optimization strategies
+    end
+    
+    IPR-->>GA: Specific mutual funds, stocks,<br/>ETFs with performance data
+    GA-->>FC: Goal feasibility + product recommendations
+    MSA-->>FC: Market sentiment analysis
+    CTA-->>FC: Cost/tax optimization advice
+    
+    FC->>MCA: Run Monte Carlo simulations
+    MCA-->>FC: Probability analysis + risk metrics
+    
+    FC->>FC: Synthesize comprehensive plan
+    FC-->>U: 📊 Complete Investment Strategy:<br/>• Feasibility: Achievable<br/>• Specific Products: SBI Bluechip,<br/>  UTI Nifty 50, HDFC Corporate Bond<br/>• Portfolio Allocation: 60% equity,<br/>  25% debt, 15% alternatives<br/>• Implementation: Groww/Zerodha<br/>• Tax Benefits: ELSS for 80C<br/>• Expected Outcome: ₹12-15L in 10 years

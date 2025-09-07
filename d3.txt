@@ -1,0 +1,69 @@
+flowchart LR
+    %% Query Types and Routing
+    subgraph QT[" 🎯 Query Types"]
+        Q1["🚗 Goal-Based<br/>'Buy car worth 10L'"]
+        Q2["📍 Location-Based<br/>'Live in Bangalore'"]  
+        Q3["🏠 Real Estate<br/>'Buy house worth 50L'"]
+        Q4["📈 Market Sentiment<br/>'HDFC stock sentiment'"]
+    end
+    
+    %% Core Analysis Engines
+    subgraph CAE[" 🔧 Core Analysis Engines"]
+        direction TB
+        FE[📊 Feasibility Engine<br/>Mathematical Analysis]
+        PE[💎 Product Engine<br/>Live Market Data]
+        SE[🎭 Sentiment Engine<br/>FinBERT + Pattern Detection]
+        CE[💰 Cost Engine<br/>Tax + GST + Location]
+        ME[🎲 Monte Carlo Engine<br/>Risk Simulation]
+    end
+    
+    %% Data Sources
+    subgraph DS[" 🌐 Data Sources"]
+        direction TB
+        NSE[NSE API<br/>Live Stock Data]
+        MF[MFApi<br/>Mutual Fund NAVs]
+        YF[Yahoo Finance<br/>International Data]
+        GOLD[Metals API<br/>Gold/Commodity Prices]
+        BOND[RBI/Corporate<br/>Bond Data]
+    end
+    
+    %% Investment Products
+    subgraph IP[" 📈 Investment Products"]
+        direction TB
+        STOCKS[Individual Stocks<br/>RELIANCE, TCS, HDFC]
+        INDEX[Index Funds<br/>UTI Nifty 50, ICICI Sensex]
+        ETFS[ETFs<br/>NIFTYBEES, GOLDSHARE]
+        MF_FUNDS[Mutual Funds<br/>SBI Bluechip, Axis Midcap]
+        BONDS[Bonds<br/>Govt Securities, Corporate]
+        ALT[Alternatives<br/>Gold, REITs, International]
+    end
+    
+    %% Final Output
+    subgraph FO[" 📋 Final Output"]
+        direction TB
+        FA[✅ Feasibility Assessment]
+        PR[🎯 Product Recommendations]
+        PA[⚖️ Portfolio Allocation]
+        IS[🛠️ Implementation Steps]
+        TC[💰 Total Cost Analysis]
+        RA[⚠️ Risk Assessment]
+    end
+    
+    %% Connections
+    QT --> CAE
+    DS --> PE
+    PE --> IP
+    CAE --> FO
+    
+    %% Styling
+    classDef queryBox fill:#e3f2fd,stroke:#1976d2,stroke-width:2px
+    classDef engineBox fill:#f1f8e9,stroke:#388e3c,stroke-width:2px
+    classDef dataBox fill:#fff8e1,stroke:#f57c00,stroke-width:2px
+    classDef productBox fill:#fce4ec,stroke:#c2185b,stroke-width:2px
+    classDef outputBox fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    
+    class QT queryBox
+    class CAE engineBox  
+    class DS dataBox
+    class IP productBox
+    class FO outputBox

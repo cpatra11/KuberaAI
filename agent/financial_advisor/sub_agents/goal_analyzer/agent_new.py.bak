@@ -1,0 +1,181 @@
+"""Enhanced Goal Analyzer Agent following ADK best practices"""
+
+from google.adk.agents import LlmAgent
+from google.adk.tools import FunctionTool
+from pydantic import BaseModel, Field
+from typing import Dict, Any, Optional
+from datetime import datetime
+
+
+class FinancialGoal(BaseModel):
+    goal_type: str = Field(description="Type of goal: wealth_creation, specific_purchase, retirement, emergency_fund, etc.")
+    target_amount: Optional[float] = Field(description="Target amount in INR (if applicable)")
+    current_savings: Optional[float] = Field(description="Current savings/available amount in INR")
+    time_horizon: Optional[int] = Field(description="Time horizon in months")
+    monthly_income: Optional[float] = Field(description="Monthly income in INR")
+    monthly_surplus: Optional[float] = Field(description="Estimated monthly surplus available for investment")
+    risk_tolerance: str = Field(description="Risk tolerance: conservative, moderate, aggressive")
+    liquidity_needs: str = Field(description="Liquidity requirements: high, medium, low")
+
+
+def analyze_financial_goal(goal_description: str, age: int = 30, income: float = 50000) -> Dict[str, Any]:
+    """
+    Analyze user's financial goal and provide structured assessment
+    
+    Args:
+        goal_description: User's description of financial goal
+        age: User's age in years (default: 30)
+        income: Monthly income in INR (default: 50000)
+    
+    Returns:
+        Dict with structured goal analysis and recommendations
+    """
+    try:
+        # Initialize goal analysis
+        goal_analysis = {
+            "status": "success",
+            "goal_description": goal_description,
+            "user_age": age,
+            "monthly_income": income,
+            "analysis_date": datetime.now().strftime("%Y-%m-%d")
+        }
+        
+        # Parse goal type from description
+        description_lower = goal_description.lower()
+        
+        if "retirement" in description_lower:
+            goal_analysis.update({
+                "goal_type": "retirement",
+                "suggested_timeline_years": max(1, 60 - age),
+                "recommended_allocation": "60% Equity, 40% Debt"
+            })
+        elif any(word in description_lower for word in ["car", "vehicle"]):
+            goal_analysis.update({
+                "goal_type": "car_purchase",
+                "suggested_timeline_years": 3,
+                "recommended_allocation": "40% Equity, 60% Debt"
+            })
+        elif any(word in description_lower for word in ["house", "home", "property"]):
+            goal_analysis.update({
+                "goal_type": "home_purchase",
+                "suggested_timeline_years": 7,
+                "recommended_allocation": "70% Equity, 30% Debt"
+            })
+        elif "emergency" in description_lower:
+            goal_analysis.update({
+                "goal_type": "emergency_fund",
+                "suggested_timeline_years": 1,
+                "recommended_allocation": "100% Liquid funds"
+            })
+        else:
+            goal_analysis.update({
+                "goal_type": "wealth_creation",
+                "suggested_timeline_years": 10,
+                "recommended_allocation": "80% Equity, 20% Debt"
+            })
+        
+        # Determine risk tolerance
+        if age < 30:
+            risk_tolerance = "aggressive"
+        elif age < 45:
+            risk_tolerance = "moderate"
+        else:
+            risk_tolerance = "conservative"
+            
+        # Adjust for goal timeline
+        if goal_analysis["suggested_timeline_years"] < 3:
+            risk_tolerance = "conservative"
+            
+        goal_analysis["risk_tolerance"] = risk_tolerance
+        
+        # Calculate investment capacity
+        estimated_surplus = income * 0.25  # 25% as default
+        goal_analysis["estimated_monthly_surplus"] = round(estimated_surplus, 2)
+        
+        # Determine liquidity needs
+        if goal_analysis["goal_type"] == "emergency_fund":
+            liquidity_needs = "high"
+        elif goal_analysis["suggested_timeline_years"] < 3:
+            liquidity_needs = "medium"
+        else:
+            liquidity_needs = "low"
+            
+        goal_analysis["liquidity_needs"] = liquidity_needs
+        
+        # Generate investment recommendations
+        if risk_tolerance == "aggressive":
+            recommendations = ["Small-cap funds", "Mid-cap funds", "ELSS", "Direct equity"]
+        elif risk_tolerance == "moderate": 
+            recommendations = ["Large-cap funds", "Multi-cap funds", "Hybrid funds", "PPF"]
+        else:
+            recommendations = ["Debt funds", "PPF", "NSC", "Fixed deposits"]
+            
+        goal_analysis["investment_recommendations"] = recommendations
+        
+        # Generate insights and next steps
+        goal_analysis["key_insights"] = [
+            f"Goal type: {goal_analysis['goal_type']} with {risk_tolerance} risk profile",
+            f"Recommended timeline: {goal_analysis['suggested_timeline_years']} years",
+            f"Monthly investment capacity: ₹{estimated_surplus:,.0f}",
+            f"Asset allocation: {goal_analysis['recommended_allocation']}"
+        ]
+        
+        goal_analysis["next_steps"] = [
+            "Define exact target amount",
+            "Set precise timeline",
+            "Start SIP in recommended funds",
+            "Review progress quarterly"
+        ]
+        
+        return goal_analysis
+        
+    except Exception as e:
+        return {
+            "status": "error",
+            "error_message": f"Goal analysis failed: {str(e)}"
+        }
+
+
+# Create the enhanced goal analyzer agent
+goal_analyzer_agent = LlmAgent(
+    name="goal_analyzer",
+    model="gemini-2.5-pro",
+    description="Enhanced goal analyzer using structured function tools for comprehensive financial planning",
+    instruction="""You are an Enhanced Financial Goal Analyzer specializing in Indian investment planning.
+
+Use the analyze_financial_goal tool to process user inputs and provide structured analysis including:
+
+**Core Capabilities:**
+- Goal type identification (retirement, car, house, emergency, wealth creation)
+- Risk tolerance assessment based on age and timeline
+- Investment capacity calculation
+- Asset allocation recommendations
+- Timeline optimization strategies
+
+**Analysis Process:**
+1. Parse user's financial goal description
+2. Assess age and income factors
+3. Determine appropriate risk tolerance
+4. Calculate monthly investment capacity
+5. Recommend suitable investment products
+6. Provide actionable next steps
+
+**Output Format:**
+Deliver comprehensive analysis with:
+- Structured goal breakdown
+- Risk-appropriate recommendations  
+- Clear investment strategy
+- Timeline and milestone planning
+- Educational disclaimers
+
+Always consider Indian market conditions, tax implications, and regulatory requirements.
+This is for educational purposes only - recommend consulting qualified financial advisors.""",
+    tools=[FunctionTool(analyze_financial_goal)],
+    output_key="goal_analysis",
+    output_schema=FinancialGoal
+)
+
+# Export the agent following ADK convention
+root_agent = goal_analyzer_agent
+
+
